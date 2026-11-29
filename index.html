@@ -2612,5 +2612,106 @@ footer {
   transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 </style>
+  <style>
+/* TRUE TRANSLUCENT GLASS SIDEBAR */
+
+.sidebar-nav {
+  background: rgba(15, 10, 9, 0.38) !important;
+  background-image: none !important;
+
+  backdrop-filter: blur(28px) saturate(160%) !important;
+  -webkit-backdrop-filter: blur(28px) saturate(160%) !important;
+
+  border-right: 1px solid rgba(255, 255, 255, 0.12) !important;
+
+  box-shadow: 8px 0 35px rgba(0, 0, 0, 0.2) !important;
+}
+
+.sidebar-nav:hover {
+  background: rgba(15, 10, 9, 0.52) !important;
+  background-image: none !important;
+}
+    /* SIDEBAR ICON REFINEMENT */
+
+.sidebar-icon {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.sidebar-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block;
+  overflow: visible;
+  filter: none !important;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+}
+    /* ICON COLOUR REFINEMENT */
+
+.sidebar-nav a .sidebar-icon svg path[fill="#FF7626"],
+.sidebar-nav a .sidebar-icon svg rect[fill="#FF7626"],
+.sidebar-nav a .sidebar-icon svg circle[fill="#FF7626"] {
+  fill: #E8E1DD;
+  transition: fill 0.25s ease;
+}
+
+.sidebar-nav a:hover .sidebar-icon svg path[fill="#FF7626"],
+.sidebar-nav a:hover .sidebar-icon svg rect[fill="#FF7626"],
+.sidebar-nav a:hover .sidebar-icon svg circle[fill="#FF7626"] {
+  fill: #FFFFFF;
+}
+
+.sidebar-nav a.active .sidebar-icon svg path[fill="#FF7626"],
+.sidebar-nav a.active .sidebar-icon svg rect[fill="#FF7626"],
+.sidebar-nav a.active .sidebar-icon svg circle[fill="#FF7626"] {
+  fill: #FF7626;
+}
+    /* ICON OUTLINE REFINEMENT */
+
+.sidebar-icon svg path[fill="none"],
+.sidebar-icon svg circle[fill="none"],
+.sidebar-icon svg rect[fill="none"] {
+  stroke: #E8E1DD;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.25s ease;
+}
+
+.sidebar-nav a:hover .sidebar-icon svg path[fill="none"],
+.sidebar-nav a:hover .sidebar-icon svg circle[fill="none"],
+.sidebar-nav a:hover .sidebar-icon svg rect[fill="none"] {
+  stroke: #FFFFFF;
+}
+
+.sidebar-nav a.active .sidebar-icon svg path[fill="none"],
+.sidebar-nav a.active .sidebar-icon svg circle[fill="none"],
+.sidebar-nav a.active .sidebar-icon svg rect[fill="none"] {
+  stroke: #FF7626;
+}
+    /* ICON ALIGNMENT POLISH */
+
+.sidebar-nav a {
+  min-height: 48px;
+  gap: 16px;
+}
+
+.sidebar-icon {
+  flex-shrink: 0;
+}
+
+.sidebar-title {
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+</style>
 </body>
 </html>
