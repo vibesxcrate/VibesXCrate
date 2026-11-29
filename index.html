@@ -651,6 +651,57 @@ body {
     width: 175px;
   }
 }  
+    /* SIDEBAR ICON ALIGNMENT */
+.sidebar-nav a {
+  position: relative;
+  box-sizing: border-box;
+  justify-content: center;
+  gap: 0;
+  width: 48px;
+  min-width: 48px;
+  padding: 0;
+  margin: 0 auto;
+}
+
+.sidebar-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  min-width: 26px;
+  height: 48px;
+  font-size: 0;
+}
+
+.sidebar-icon svg {
+  width: 23px;
+  height: 23px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sidebar-title {
+  width: 0;
+  overflow: hidden;
+}
+
+/* EXPANDED SIDEBAR */
+.sidebar-nav:hover a,
+.sidebar-nav:focus-within a {
+  justify-content: flex-start;
+  gap: 18px;
+  width: auto;
+  padding: 0 10px;
+  margin: 0;
+}
+
+.sidebar-nav:hover .sidebar-title,
+.sidebar-nav:focus-within .sidebar-title {
+  width: auto;
+}
   </style>
   <link rel="manifest" href="manifest.json">
 </head>
@@ -669,30 +720,60 @@ body {
 
 
 <nav class="sidebar-nav" aria-label="Main navigation">
+
   <a href="#home" aria-label="Home">
-    <span class="sidebar-icon">⌂</span>
+    <span class="sidebar-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 10.5L12 3l9 7.5"></path>
+        <path d="M5.5 9.5V21h13V9.5"></path>
+        <path d="M9 21v-7h6v7"></path>
+      </svg>
+    </span>
     <span class="sidebar-title">Home</span>
   </a>
-  <a href="#matches" aria-label="Matches">
-    <span class="sidebar-icon">🏏</span>
-    <span class="sidebar-title">Matches</span>
+
+  <a href="#matches" aria-label="Live Matches">
+    <span class="sidebar-icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="14" rx="3"></rect>
+        <path d="M10 9l5 3-5 3z"></path>
+      </svg>
+    </span>
+    <span class="sidebar-title">Live Matches</span>
   </a>
+
   <a href="#upcoming" aria-label="Fixtures">
-    <span class="sidebar-icon">📅</span>
+    <span class="sidebar-icon">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+        <path d="M16 3v4M8 3v4M3 10h18"></path>
+        <path d="M8 14h2M14 14h2"></path>
+      </svg>
+    </span>
     <span class="sidebar-title">Fixtures</span>
   </a>
+
   <a href="#points-table" aria-label="Points Table">
-    <span class="sidebar-icon">🏆</span>
+    <span class="sidebar-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M8 4h8v5a4 4 0 0 1-8 0z"></path>
+        <path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"></path>
+        <path d="M12 13v5M8 21h8M10 18h4"></path>
+      </svg>
+    </span>
     <span class="sidebar-title">Points Table</span>
   </a>
-  <a href="#news" aria-label="Cricket Frame">
-    <span class="sidebar-icon">📰</span>
-    <span class="sidebar-title">Cricket Frame</span>
-  </a>
+
   <a href="#about" aria-label="About">
-    <span class="sidebar-icon">ⓘ</span>
+    <span class="sidebar-icon">
+      <svg viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M12 11v5M12 8h.01"></path>
+      </svg>
+    </span>
     <span class="sidebar-title">About</span>
   </a>
+
 </nav>
 
 <section class="hero" id="home">
