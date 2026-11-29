@@ -54,19 +54,19 @@ header p {
       flex-wrap: wrap;
     }
     nav a { color: #eee; text-decoration: none; font-size: 14px; }
-    nav a:hover { color: #e6bd62; }
+    nav a:hover { color: #FF7626; }
     .hero {
       padding: 48px 20px;
       text-align: center;
       background: radial-gradient(ellipse at top, #39301c, #10121a 65%);
     }
-    .tag { color: #e6bd62; letter-spacing: 3px; font-size: 11px; }
+    .tag { color: #FF7626; letter-spacing: 3px; font-size: 11px; }
     .hero h2 { font-size: clamp(32px, 8vw, 54px); margin: 15px 0; }
-    .hero h2 span { color: #e6bd62; }
+    .hero h2 span { color: #FF7626; }
     .hero p { color: #c0c3cd; line-height: 1.7; }
     .section { padding: 25px 18px; max-width: 900px; margin: auto; }
     .section h2 { font-size: 23px; }
-    .section h2 span { color: #e6bd62; }
+    .section h2 span { color: #FF7626; }
     .cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(230px,1fr)); gap: 15px; }
     .card {
       padding: 20px;
@@ -74,14 +74,14 @@ header p {
       border: 1px solid #34302a;
       border-radius: 12px;
     }
-    .label { color: #e6bd62; font-size: 11px; letter-spacing: 1px; }
+    .label { color: #FF7626; font-size: 11px; letter-spacing: 1px; }
     .card h3 { margin: 12px 0; }
     .muted { color: #a9adba; font-size: 14px; line-height: 1.6; }
     .button {
       display: inline-block;
       padding: 11px 15px;
       margin-top: 8px;
-      background: #e6bd62;
+      background: #FF7626;
       color: #111;
       text-decoration: none;
       border-radius: 7px;
@@ -91,7 +91,7 @@ header p {
     .notice {
       margin-top: 18px;
       padding: 14px;
-      border-left: 3px solid #e6bd62;
+      border-left: 3px solid #FF7626;
       background: #171a23;
       color: #c0c3cd;
       font-size: 13px;
@@ -106,7 +106,7 @@ header p {
 
 .card:hover {
   transform: translateY(-5px);
-  border-color: #e6bd62;
+  border-color: #FF7626;
 }
 
 .button {
@@ -131,7 +131,7 @@ header p {
 
 .live-card:hover {
   transform: translateY(-4px);
-  border-color: #e6bd62;
+  border-color: #FF7626;
 }
 
 .match-topline {
@@ -246,7 +246,7 @@ html {
     }
     .points-table-title {
       margin: 22px 0 8px;
-      color: #e6bd62;
+      color: #FF7626;
       font-size: 22px;
     }
     .points-table-wrap { overflow-x: auto; }
@@ -262,7 +262,7 @@ html {
       white-space: nowrap;
     }
     .points-table th {
-      color: #e6bd62;
+      color: #FF7626;
       font-size: 12px;
       letter-spacing: .4px;
     }
@@ -314,9 +314,9 @@ html {
 }
 
 .points-stage-button.active {
-  background: #e6bd62;
+  background: #FF7626;
   color: #111;
-  border-color: #e6bd62;
+  border-color: #FF7626;
   font-weight: bold;
 }
 
@@ -339,7 +339,7 @@ html {
 }
 
 .custom-select:focus-visible {
-  outline: 2px solid #e6bd62;
+  outline: 2px solid #FF7626;
   outline-offset: 2px;
 }
 
@@ -377,7 +377,7 @@ html {
 .custom-select-option:hover,
 .custom-select-option:focus-visible,
 .custom-select-option.active {
-  background: #e6bd62;
+  background: #FF7626;
   color: #11141c;
 }
     #tours-list,
@@ -408,7 +408,7 @@ html {
 
 .tour-card:hover {
   transform: translateY(-5px);
-  border-color: #e6bd62;
+  border-color: #FF7626;
 }
 
 .tour-card::before {
@@ -448,7 +448,7 @@ html {
 }
 
 .tour-vs {
-  color: #e6bd62;
+  color: #FF7626;
   font-size: 22px;
   font-weight: 900;
   letter-spacing: 1px;
@@ -643,7 +643,7 @@ body {
 
 .sidebar-nav a.active {
   background: rgba(230,189,98,0.13);
-  color: #e6bd62;
+  color: #FF7626;
 }
 
 .sidebar-icon {
@@ -703,6 +703,205 @@ body {
   }
 }
 
+/* =================================
+   VIBESXCRATE - INFERNO THEME
+================================= */
+
+:root {
+  --fire-orange: #FF641F;
+  --fiery-orange: #FF7626;
+  --amber: #FFB13B;
+  --terracotta: #C6533B;
+  --burnt-red: #922F22;
+  --charcoal: #0B0909;
+  --dark-surface: #171110;
+  --soft-white: #F7F3F0;
+  --muted-text: #B9AAA4;
+}
+
+body {
+  background: var(--charcoal) !important;
+  color: var(--soft-white);
+}
+
+header {
+  background: linear-gradient(110deg, #100D0C, #24110D, #35150F) !important;
+  border-bottom: 1px solid rgba(255, 100, 31, 0.3) !important;
+}
+
+header p {
+  color: var(--amber) !important;
+}
+
+.sidebar-nav {
+  background: linear-gradient(180deg, #21110E, #100D0C 65%, #090808) !important;
+  border-right: 1px solid rgba(255, 100, 31, 0.2) !important;
+}
+
+.sidebar-nav a.active {
+  color: var(--fiery-orange) !important;
+  background: linear-gradient(90deg, rgba(255,100,31,0.2), rgba(198,83,59,0.06)) !important;
+  border-left: 3px solid var(--fiery-orange);
+}
+
+.sidebar-nav a:hover {
+  background: rgba(255,100,31,0.12) !important;
+}
+
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,83,31,0.23), transparent 55%),
+    linear-gradient(145deg, #35150F, #190D0B 55%, #090808) !important;
+}
+
+.tag,
+.hero h2 span,
+.section h2 span,
+#live h2 span,
+#cricket-news h2 span {
+  color: var(--fiery-orange) !important;
+}
+
+.hero p,
+.muted {
+  color: var(--muted-text);
+}
+
+.section h2,
+.hero h2 {
+  color: var(--soft-white);
+}
+
+.card {
+  background: linear-gradient(145deg, #211411, #15100F 65%, #100D0C) !important;
+  border: 1px solid rgba(198,83,59,0.3) !important;
+}
+
+.card:hover {
+  border-color: var(--fiery-orange) !important;
+  box-shadow: 0 8px 28px rgba(255,75,25,0.12);
+}
+
+.label {
+  color: var(--fiery-orange) !important;
+}
+
+.button {
+  background: linear-gradient(110deg, #C94324, #FF641F, #FF9A2D) !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255,177,59,0.4) !important;
+  box-shadow: 0 4px 16px rgba(255,75,25,0.18);
+}
+
+.button:hover {
+  filter: brightness(1.15);
+  box-shadow: 0 5px 22px rgba(255,100,31,0.3);
+}
+
+.notice {
+  background: #211411 !important;
+  border-left-color: var(--fiery-orange) !important;
+}
+
+footer {
+  background: #100D0C !important;
+}
+
+.live-card {
+  background: linear-gradient(145deg, #291713, #17100F 70%, #100D0C) !important;
+  border-color: rgba(255,100,31,0.25) !important;
+}
+
+.live-card:hover {
+  border-color: var(--fiery-orange) !important;
+}
+
+.match-badge.upcoming {
+  background: #422014 !important;
+  color: var(--amber) !important;
+}
+
+.match-badge.live {
+  background: #48160F !important;
+  color: #FF795B !important;
+}
+
+.match-details-button {
+  background: linear-gradient(110deg, #8F2D1D, #D64A25) !important;
+  border-color: #E65C2D !important;
+}
+
+.match-details-button:hover {
+  background: linear-gradient(110deg, #B83A20, #FF641F) !important;
+}
+
+.points-select,
+.custom-select {
+  background: #1B110F !important;
+  border-color: #70402F !important;
+}
+
+.points-table-title,
+.points-table th {
+  color: var(--fiery-orange) !important;
+}
+
+.points-table th,
+.points-table td {
+  border-bottom-color: #38221B !important;
+}
+
+.points-stage-button {
+  background: #1B110F !important;
+  border-color: #70402F !important;
+}
+
+.points-stage-button.active,
+.custom-select-option:hover,
+.custom-select-option:focus-visible,
+.custom-select-option.active {
+  background: linear-gradient(110deg, #C94324, #FF7626) !important;
+  color: #FFFFFF !important;
+  border-color: var(--fiery-orange) !important;
+}
+
+.custom-select-menu {
+  background: #17100E !important;
+  border-color: #70402F !important;
+}
+
+.custom-select-option {
+  border-bottom-color: #38221B !important;
+}
+
+.tour-card,
+.tournament-card {
+  border-color: rgba(255,100,31,0.35) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255,83,31,0.2), transparent 55%),
+    linear-gradient(145deg, #35150F, #17100F 65%, #090808) !important;
+}
+
+.tour-card:hover,
+.tournament-card:hover {
+  border-color: var(--fiery-orange) !important;
+  box-shadow: 0 12px 35px rgba(255,75,25,0.18);
+}
+
+.tour-vs {
+  color: var(--fiery-orange) !important;
+  text-shadow: 0 0 14px rgba(255,100,31,0.6);
+}
+
+.tournament-trophy {
+  filter: drop-shadow(0 0 18px rgba(255,100,31,0.55));
+}
+
+#live,
+#cricket-news {
+  background: linear-gradient(145deg, #170F0D, #0B0909) !important;
+}
+
   </style>
   <link rel="manifest" href="manifest.json">
 </head>
@@ -726,7 +925,7 @@ body {
     <span class="sidebar-icon">
      <svg viewBox="0 0 24 24">
   <path d="M3 10.5L12 3l9 7.5" fill="none"></path>
-  <path d="M5.5 9.5V21h13V9.5z" fill="#e6bd62"></path>
+  <path d="M5.5 9.5V21h13V9.5z" fill="#FF7626"></path>
   <path d="M9 21v-7h6v7" fill="none"></path>
 </svg>
     </span>
@@ -736,7 +935,7 @@ body {
   <a href="#live" aria-label="Live Matches">
     <span class="sidebar-icon">
      <svg viewBox="0 0 24 24">
-  <circle cx="12" cy="12" r="9" fill="#e6bd62"></fill>
+  <circle cx="12" cy="12" r="9" fill="#FF7626"></fill>
   <path d="M10 8.5l5 3.5-5 3.5z" fill="#080a0f"></path>
 </svg>
     </span>
@@ -746,7 +945,7 @@ body {
   <a href="#matches" aria-label="Match Centre">
     <span class="sidebar-icon">
      <svg viewBox="0 0 24 24">
-  <path d="M4 5h16v14H4z" fill="#e6bd62"></path>
+  <path d="M4 5h16v14H4z" fill="#FF7626"></path>
   <path d="M8 9h8M8 13h5M8 17h3" fill="none"></path>
 </svg>
     </span>
@@ -756,7 +955,7 @@ body {
   <a href="#upcoming" aria-label="Fixtures">
     <span class="sidebar-icon">
       <svg viewBox="0 0 24 24">
-  <rect x="3" y="5" width="18" height="16" rx="2" fill="#e6bd62"></rect>
+  <rect x="3" y="5" width="18" height="16" rx="2" fill="#FF7626"></rect>
   <path d="M16 3v4M8 3v4M3 10h18" fill="none"></path>
   <path d="M8 14h2M14 14h2" fill="none"></path>
 </svg>
@@ -767,7 +966,7 @@ body {
   <a href="#points-table" aria-label="Points Table">
     <span class="sidebar-icon">
       <svg viewBox="0 0 24 24">
-  <path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="#e6bd62"></path>
+  <path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="#FF7626"></path>
   <path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4" fill="none"></path>
   <path d="M12 13v5M8 21h8M10 18h4" fill="none"></path>
 </svg>
@@ -778,7 +977,7 @@ body {
 <a href="#cricket-news" aria-label="News">
   <span class="sidebar-icon">
     <svg viewBox="0 0 24 24">
-  <rect x="3" y="4" width="18" height="16" rx="2" fill="#e6bd62"></rect>
+  <rect x="3" y="4" width="18" height="16" rx="2" fill="#FF7626"></rect>
   <path d="M7 8h10M7 12h10M7 16h6" fill="none"></path>
 </svg>
   </span>
@@ -793,13 +992,13 @@ body {
   <p>Every match. Every moment. Every emotion.<br>
   Experience the world of cricket with VibesXCrate.</p>
   <a class="button" href="#matches">EXPLORE CRICKET</a>
-  <a class="button" href="#news" style="background:transparent;color:#e6bd62;border:1px solid #e6bd62;margin-left:8px;">THE CRICKET FRAME</a>
+  <a class="button" href="#news" style="background:transparent;color:#FF7626;border:1px solid #FF7626;margin-left:8px;">THE CRICKET FRAME</a>
 </section>
 
   
 <section id="live" data-tab-page="live" style="padding:40px 20px;text-align:center;background:#0b0e15;color:#fff;">
-  <p style="color:#e6bd62;letter-spacing:3px;">● MATCH CENTRE</p>
-  <h2 style="font-size:30px;">LIVE <span style="color:#e6bd62;">MATCHES</span></h2>
+  <p style="color:#FF7626;letter-spacing:3px;">● MATCH CENTRE</p>
+  <h2 style="font-size:30px;">LIVE <span style="color:#FF7626;">MATCHES</span></h2>
   <p style="color:#a8adba;">Every ball. Every run. Every moment.</p>
 
   <div id="live-status" class="muted" style="margin:20px 0;">
@@ -816,8 +1015,8 @@ body {
 
   
 <section id="cricket-news" data-tab-page="news" style="padding:40px 20px;text-align:center;background:#10131b;color:#fff;">
-  <p style="color:#e6bd62;letter-spacing:3px;">● THE LATEST</p>
-  <h2 style="font-size:30px;">CRICKET <span style="color:#e6bd62;">NEWS</span></h2>
+ <p style="color:#FF7626;letter-spacing:3px;">● THE LATEST</p>
+  <h2 style="font-size:30px;">CRICKET <span style="color:#FF7626;">NEWS</span></h2>
   <p style="color:#a8adba;">The latest stories from the world of cricket.</p>
 
   <div id="news-status" class="muted" style="margin:20px 0;">
@@ -1137,7 +1336,7 @@ if (Array.isArray(currentStage?.matches) &&
 
     if (match.champion) {
       const champion = document.createElement("p");
-      champion.style.color = "#e6bd62";
+      champion.style.color = "#FF7626";
       champion.style.fontWeight = "bold";
       champion.textContent = "🏆 Champion: " + match.champion;
       card.appendChild(champion);
@@ -2147,5 +2346,188 @@ document.addEventListener("DOMContentLoaded", function () {
   showTab("home");
 });
 </script>
+  <style>
+/* VIBESXCRATE — FIRE & AGGRESSION THEME */
+
+:root {
+  --fire: #ff5a1f;
+  --orange: #ff7a24;
+  --amber: #ffad42;
+  --terracotta: #c64b32;
+  --deep-red: #741f1b;
+  --charcoal: #100d0d;
+  --dark: #171111;
+  --soft-white: #f5eee9;
+}
+
+/* Main background */
+body {
+  background: var(--charcoal) !important;
+  color: var(--soft-white) !important;
+}
+
+/* Header */
+header {
+  background: linear-gradient(110deg, #171111, #24120e, #171111) !important;
+  border-bottom: 1px solid rgba(255, 105, 35, 0.35) !important;
+}
+
+header p {
+  color: var(--amber) !important;
+}
+
+/* Sidebar */
+.sidebar-nav {
+  background: linear-gradient(
+    180deg,
+    #24120e,
+    #171111 55%,
+    #100d0d
+  ) !important;
+  border-right: 1px solid rgba(255, 105, 35, 0.25) !important;
+}
+
+.sidebar-nav a.active {
+  color: var(--orange) !important;
+  background: rgba(255, 90, 31, 0.13) !important;
+}
+
+/* Hero */
+.hero {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 75, 20, 0.32), transparent 55%),
+    radial-gradient(ellipse at 90% 80%, rgba(198, 75, 50, 0.16), transparent 45%),
+    linear-gradient(135deg, #24120e, #100d0d 65%) !important;
+}
+
+.tag,
+.hero h2 span {
+  color: var(--fire) !important;
+}
+
+/* Section headings */
+.section h2 span {
+  color: var(--orange) !important;
+}
+
+/* Cards */
+.card {
+  background: linear-gradient(145deg, #211613, #151010 75%) !important;
+  border-color: rgba(255, 105, 35, 0.22) !important;
+}
+
+.card:hover {
+  border-color: var(--fire) !important;
+}
+
+/* Labels and highlights */
+.label {
+  color: var(--amber) !important;
+}
+
+/* Buttons */
+.button {
+  background: linear-gradient(110deg, var(--terracotta), var(--fire), var(--amber)) !important;
+  color: #160b07 !important;
+  border: 0 !important;
+}
+
+.button:hover {
+  filter: brightness(1.15) !important;
+}
+
+/* Links */
+nav a:hover {
+  color: var(--fire) !important;
+}
+
+/* Live match cards */
+.live-card {
+  background: linear-gradient(145deg, #291711, #171010 75%) !important;
+  border-color: rgba(255, 105, 35, 0.3) !important;
+}
+
+.live-card:hover {
+  border-color: var(--fire) !important;
+}
+
+.match-badge.upcoming {
+  background: #492414 !important;
+  color: var(--amber) !important;
+}
+
+.match-details-button {
+  background: linear-gradient(110deg, #8e3023, #c64b32) !important;
+  border-color: #d65a35 !important;
+}
+
+/* Points table */
+.points-table-title,
+.points-table th {
+  color: var(--orange) !important;
+}
+
+.points-stage-button.active,
+.custom-select-option:hover,
+.custom-select-option:focus-visible,
+.custom-select-option.active {
+  background: var(--fire) !important;
+  color: #160b07 !important;
+  border-color: var(--fire) !important;
+}
+
+.points-select,
+.custom-select {
+  border-color: rgba(255, 105, 35, 0.35) !important;
+}
+
+/* Tournament and tour cards */
+.tour-card,
+.tournament-card {
+  border-color: rgba(255, 105, 35, 0.4) !important;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 90, 31, 0.2), transparent 55%),
+    linear-gradient(145deg, #291711, #100d0d 75%) !important;
+}
+
+.tour-vs,
+.tournament-trophy {
+  color: var(--amber) !important;
+}
+
+.tour-card:hover,
+.tournament-card:hover {
+  border-color: var(--fire) !important;
+}
+
+/* News and live section */
+#live,
+#cricket-news {
+  background: #120e0d !important;
+}
+
+#live p[style],
+#cricket-news p[style],
+#live h2 span,
+#cricket-news h2 span {
+  color: var(--orange) !important;
+}
+
+/* Notice and footer */
+.notice {
+  background: #211613 !important;
+  border-left-color: var(--fire) !important;
+}
+
+footer {
+  background: #171111 !important;
+  border-top: 1px solid rgba(255, 105, 35, 0.2);
+}
+
+/* Keep readable text */
+.muted {
+  color: #bdb0a9 !important;
+}
+</style>
 </body>
 </html>
