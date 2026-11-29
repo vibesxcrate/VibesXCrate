@@ -723,31 +723,31 @@ body {
 
   <a href="#home" aria-label="Home">
     <span class="sidebar-icon">
-      <svg viewBox="0 0 24 24">
-        <path d="M3 10.5L12 3l9 7.5"></path>
-        <path d="M5.5 9.5V21h13V9.5"></path>
-        <path d="M9 21v-7h6v7"></path>
-      </svg>
+     <svg viewBox="0 0 24 24">
+  <path d="M3 10.5L12 3l9 7.5" fill="none"></path>
+  <path d="M5.5 9.5V21h13V9.5z" fill="#e6bd62"></path>
+  <path d="M9 21v-7h6v7" fill="none"></path>
+</svg>
     </span>
     <span class="sidebar-title">Home</span>
   </a>
 
   <a href="#live" aria-label="Live Matches">
     <span class="sidebar-icon">
-      <svg viewBox="0 0 24 24">
-        <circle cx="12" cy="12" r="9"></circle>
-        <path d="M10 8.5l5 3.5-5 3.5z"></path>
-      </svg>
+     <svg viewBox="0 0 24 24">
+  <circle cx="12" cy="12" r="9" fill="#e6bd62"></fill>
+  <path d="M10 8.5l5 3.5-5 3.5z" fill="#080a0f"></path>
+</svg>
     </span>
     <span class="sidebar-title">Live Matches</span>
   </a>
 
   <a href="#matches" aria-label="Match Centre">
     <span class="sidebar-icon">
-      <svg viewBox="0 0 24 24">
-        <path d="M4 5h16v14H4z"></path>
-        <path d="M8 9h8M8 13h5M8 17h3"></path>
-      </svg>
+     <svg viewBox="0 0 24 24">
+  <path d="M4 5h16v14H4z" fill="#e6bd62"></path>
+  <path d="M8 9h8M8 13h5M8 17h3" fill="none"></path>
+</svg>
     </span>
     <span class="sidebar-title">Match Centre</span>
   </a>
@@ -755,10 +755,10 @@ body {
   <a href="#upcoming" aria-label="Fixtures">
     <span class="sidebar-icon">
       <svg viewBox="0 0 24 24">
-        <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-        <path d="M16 3v4M8 3v4M3 10h18"></path>
-        <path d="M8 14h2M14 14h2"></path>
-      </svg>
+  <rect x="3" y="5" width="18" height="16" rx="2" fill="#e6bd62"></rect>
+  <path d="M16 3v4M8 3v4M3 10h18" fill="none"></path>
+  <path d="M8 14h2M14 14h2" fill="none"></path>
+</svg>
     </span>
     <span class="sidebar-title">Fixtures</span>
   </a>
@@ -766,10 +766,10 @@ body {
   <a href="#points-table" aria-label="Points Table">
     <span class="sidebar-icon">
       <svg viewBox="0 0 24 24">
-        <path d="M8 4h8v5a4 4 0 0 1-8 0z"></path>
-        <path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4"></path>
-        <path d="M12 13v5M8 21h8M10 18h4"></path>
-      </svg>
+  <path d="M8 4h8v5a4 4 0 0 1-8 0z" fill="#e6bd62"></path>
+  <path d="M8 6H4v2a4 4 0 0 0 4 4M16 6h4v2a4 4 0 0 1-4 4" fill="none"></path>
+  <path d="M12 13v5M8 21h8M10 18h4" fill="none"></path>
+</svg>
     </span>
     <span class="sidebar-title">Points Table</span>
   </a>
@@ -777,9 +777,9 @@ body {
 <a href="#cricket-news" aria-label="News">
   <span class="sidebar-icon">
     <svg viewBox="0 0 24 24">
-      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
-      <path d="M7 8h10M7 12h10M7 16h6"></path>
-    </svg>
+  <rect x="3" y="4" width="18" height="16" rx="2" fill="#e6bd62"></rect>
+  <path d="M7 8h10M7 12h10M7 16h6" fill="none"></path>
+</svg>
   </span>
   <span class="sidebar-title">News</span>
 </a>
@@ -2100,16 +2100,15 @@ if ("serviceWorker" in navigator) {
 
 .sidebar-nav a.active {
   color: #e6bd62 !important;
-  background: transparent;
+  background: transparent !important;
 }
 
 .sidebar-nav a.active .sidebar-icon {
-  background: #e6bd62;
-  border-radius: 7px;
+  background: transparent !important;
 }
 
 .sidebar-nav a.active .sidebar-icon svg {
-  fill: #080a0f;
+  fill: #e6bd62;
   stroke: #080a0f;
 }
 </style>
