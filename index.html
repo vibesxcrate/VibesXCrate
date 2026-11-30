@@ -899,12 +899,18 @@ footer {
   background: linear-gradient(145deg, #170F0D, #0B0909) !important;
 }
 
+
 /* VIBESXCRATE - GLOBAL INFERNO BACKGROUND */
+
+html {
+  background: #0B0909;
+}
 
 body {
   position: relative;
   isolation: isolate;
-  background: #0B0909 !important;
+  background: transparent !important;
+  color: #F7F3F0;
 }
 
 body::before {
@@ -915,20 +921,31 @@ body::before {
   pointer-events: none;
   background:
     linear-gradient(
-      rgba(11, 9, 9, 0.38),
-      rgba(11, 9, 9, 0.58)
+      rgba(11, 9, 9, 0.18),
+      rgba(11, 9, 9, 0.32)
     ),
     url("vibesxcrate-inferno-bg.png")
     center center / cover no-repeat;
 }
 
-/* Let the fire background remain visible */
+/* Keep the global fire background visible */
 .hero,
 #live,
 #cricket-news,
 .section {
-  background: rgba(11, 9, 9, 0.42) !important;
+  background: transparent !important;
 }
+
+/* Keep individual content cards dark and readable */
+.card,
+.live-card {
+  background: linear-gradient(
+    145deg,
+    rgba(41, 23, 19, 0.94),
+    rgba(16, 13, 12, 0.96)
+  ) !important;
+}
+
 
   </style>
   <link rel="manifest" href="manifest.json">
