@@ -247,9 +247,9 @@ html {
     .points-select {
       width: 100%;
       padding: 12px;
-      background: #080a0f;
+      background: #7B1509;
       color: #fff;
-      border: 1px solid #4a5060;
+      border: 1px solid rgba(255, 100, 31, 0.45);
       border-radius: 8px;
       font-size: 15px;
     }
@@ -341,7 +341,7 @@ html {
   font-size: 14px;
   font-weight: 600;
   color: #f7f7f7;
-  background: #11141c;
+  background: #7B1509 !important;
   border: 1px solid #4a5060;
   border-radius: 8px;
   cursor: pointer;
@@ -406,11 +406,9 @@ html {
   overflow: hidden;
   min-height: 190px;
   padding: 20px;
-  border: 1px solid rgba(230, 189, 98, 0.45);
+    border: 1px solid rgba(255, 100, 31, 0.45);
   border-radius: 15px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(230,189,98,0.18), transparent 55%),
-    linear-gradient(135deg, #202431, #090b12 55%, #24202a);
+  background: linear-gradient(145deg, #7B1509, #350B06);
   box-shadow: 0 8px 28px rgba(0,0,0,0.4);
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
@@ -496,11 +494,9 @@ html {
   }
 }
 /* CINEMATIC STADIUM LIGHTING */
+/* CINEMATIC STADIUM LIGHTING */
 .tour-card {
-  background:
-    radial-gradient(ellipse at 0% 0%, rgba(255,255,255,0.12), transparent 38%),
-    radial-gradient(ellipse at 100% 0%, rgba(230,189,98,0.16), transparent 42%),
-    linear-gradient(180deg, #202634 0%, #10131c 45%, #080a0f 100%);
+  background: linear-gradient(145deg, #7B1509, #350B06);
   box-shadow:
     0 10px 35px rgba(0,0,0,0.55),
     inset 0 1px 0 rgba(255,255,255,0.08);
@@ -533,20 +529,17 @@ html {
   overflow: hidden;
   min-height: 190px;
   padding: 22px;
-  border: 1px solid rgba(230,189,98,0.45);
+   border: 1px solid rgba(255,100,31,0.45);
   border-radius: 15px;
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(230,189,98,0.2), transparent 55%),
-    linear-gradient(145deg, #242633, #090b12 65%, #201b20);
+  background: linear-gradient(145deg, #7B1509, #350B06);
   box-shadow: 0 10px 30px rgba(0,0,0,0.5);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .tournament-card:hover {
   transform: translateY(-5px);
-  box-shadow: 0 14px 38px rgba(230,189,98,0.16);
+  box-shadow: 0 14px 38px rgba(255,100,31,0.16);
 }
-
 .tournament-visual {
   min-height: 110px;
   display: flex;
@@ -843,8 +836,8 @@ footer {
 
 .points-select,
 .custom-select {
-  background: #1B110F !important;
-  border-color: #70402F !important;
+  background: #7B1509 !important;
+  border-color: rgba(255, 100, 31, 0.45) !important;
 }
 
 .points-table-title,
@@ -950,9 +943,10 @@ body::before {
 .live-card {
   background: linear-gradient(
     145deg,
-    rgba(41, 23, 19, 0.94),
-    rgba(16, 13, 12, 0.96)
+    #7B1509,
+    #350B06
   ) !important;
+  border: 1px solid rgba(255, 100, 31, 0.35);
 }
 
 /* FIERY HEADER DIVIDER */
@@ -986,8 +980,8 @@ body::before {
       src="vibesxcrate-wordmark.png"
       alt="VibesXCrate"
     >
-    <p>THE CRICKET FRAME</p>
     <div class="brand-divider"></div>
+<p>THE CRICKET FRAME</p>
   </div>
 </header>
 
