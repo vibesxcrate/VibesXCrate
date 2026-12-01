@@ -1955,14 +1955,13 @@ setInterval(loadCricketMatches, 300000);
 
     const result = await response.json();
 
-    if (result.status === "failure" || !Array.isArray(result.data)) {
-      throw new Error(result.reason || "Invalid fixtures data");
-    }
-
+   if (result.success !== true || !Array.isArray(result.fixtures)) {
+  throw new Error(result.reason || "Invalid fixtures data");
+}
     const today = new Date();
     today.setHours(0, 0, 0, 0);
 
-    const fixtures = result.data
+   const fixtures = result.fixtures
       .filter(match => {
         const matchDate = new Date(
           match.dateTimeGMT || match.date || ""
