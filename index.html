@@ -1076,27 +1076,23 @@ body::before {
   </div>
 </section>
 
+
 <section class="section" id="upcoming" data-tab-page="fixtures">
   <h2>Upcoming <span>Fixtures</span></h2>
   <p class="muted">Keep track of upcoming cricket action.</p>
 
-  <div class="cards">
-    <article class="card">
-      <div class="label">MATCH SCHEDULE</div>
-      <h3>Fixtures Coming Soon</h3>
-      <p class="muted">
-        Upcoming match dates and timings will appear here.
-        Check official cricket boards for confirmed fixtures.
-      </p>
-      <a class="button"
-         href="https://www.icc-cricket.com/"
-         target="_blank"
-         rel="noopener noreferrer">
-        CHECK ICC FIXTURES
-      </a>
-    </article>
-  </div>
+  <p id="fixtures-status" class="muted">
+    Loading upcoming fixtures...
+  </p>
+
+  <div class="cards" id="fixtures-list"></div>
+
+  <p class="muted">
+    Schedule sourced from the official ICC fixtures calendar.
+    Schedule updates are currently maintained manually.
+  </p>
 </section>
+
 
 <section class="section" id="points-table" data-tab-page="points">
   <h2 style="text-align:center;font-size:28px;letter-spacing:1px;">POINTS TABLE</h2>
@@ -1942,6 +1938,96 @@ matches.forEach(match => {
 loadCricketMatches();
 setInterval(loadCricketMatches, 300000);
 
+  async function loadCricketFixtures() {
+  const status = document.getElementById("fixtures-status");
+  const list = document.getElementById("fixtures-list");
+
+  if (!status || !list) return;
+
+  try {
+    status.textContent = "Loading upcoming fixtures...";
+
+    const response = await fetch(CRICKET_WORKER_URL + "fixtures");
+
+    if (!response.ok) {
+      throw new Error("Fixtures unavailable");
+    }
+
+    const result = await response.json();
+
+    if (result.status === "failure" || !Array.isArray(result.data)) {
+      throw new Error(result.reason || "Invalid fixtures data");
+    }
+
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+
+    const fixtures = result.data
+      .filter(match => {
+        const matchDate = new Date(
+          match.dateTimeGMT || match.date || ""
+        );
+
+        return !Number.isNaN(matchDate.getTime()) &&
+          matchDate >= today &&
+          match.matchStarted !== true &&
+          match.matchEnded !== true;
+      })
+      .sort((a, b) =>
+        new Date(a.dateTimeGMT || a.date) -
+        new Date(b.dateTimeGMT || b.date)
+      )
+      .slice(0, 10);
+
+    list.replaceChildren();
+
+    if (fixtures.length === 0) {
+      status.textContent = "No upcoming fixtures available right now.";
+      return;
+    }
+
+    status.textContent = "UPCOMING CRICKET FIXTURES";
+
+    fixtures.forEach(match => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const format = document.createElement("p");
+      format.className = "match-format";
+      format.textContent =
+        (match.matchType || "CRICKET").toUpperCase() + " MATCH";
+
+      const heading = document.createElement("h3");
+      heading.textContent = match.name || "Upcoming Cricket Match";
+
+      const date = document.createElement("p");
+      date.className = "muted";
+      date.textContent =
+        "Date: " + (match.date || "To be confirmed");
+
+      const venue = document.createElement("p");
+      venue.className = "muted";
+      venue.textContent =
+        "Venue: " + (match.venue || "To be confirmed");
+
+      const matchStatus = document.createElement("p");
+      matchStatus.className = "muted";
+      matchStatus.textContent =
+        match.status || "Upcoming";
+
+      card.append(format, heading, date, venue, matchStatus);
+      list.appendChild(card);
+    });
+
+  } catch (error) {
+    status.textContent =
+      "Unable to load upcoming fixtures right now.";
+    console.error("Cricket fixtures error:", error);
+  }
+}
+
+loadCricketFixtures();
+setInterval(loadCricketFixtures, 300000);
   
 async function loadCricketNews() {
   const status = document.getElementById("news-status");
