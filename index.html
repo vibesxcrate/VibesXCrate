@@ -1962,21 +1962,21 @@ setInterval(loadCricketMatches, 300000);
     today.setHours(0, 0, 0, 0);
 
    const fixtures = result.fixtures
-      .filter(match => {
-        const matchDate = new Date(
-          match.dateTimeGMT || match.date || ""
-        );
+  .filter(match => {
+    const matchDateTime = new Date(
+      `${match.date}T${match.time || "00:00"}:00+05:30`
+    );
 
-        return !Number.isNaN(matchDate.getTime()) &&
-          matchDate >= today &&
-          match.matchStarted !== true &&
-          match.matchEnded !== true;
-      })
-      .sort((a, b) =>
-        new Date(a.dateTimeGMT || a.date) -
-        new Date(b.dateTimeGMT || b.date)
-      )
-      .slice(0, 10);
+    return !Number.isNaN(matchDateTime.getTime()) &&
+      matchDateTime > new Date() &&
+      match.matchStarted !== true &&
+      match.matchEnded !== true;
+  })
+  .sort((a, b) =>
+    new Date(`${a.date}T${a.time || "00:00"}:00+05:30`) -
+    new Date(`${b.date}T${b.time || "00:00"}:00+05:30`)
+  )
+  .slice(0, 10);
 
     list.replaceChildren();
 
