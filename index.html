@@ -1992,29 +1992,45 @@ setInterval(loadCricketMatches, 300000);
       card.className = "card";
 
       const format = document.createElement("p");
-      format.className = "match-format";
-      format.textContent =
-        (match.matchType || "CRICKET").toUpperCase() + " MATCH";
+format.className = "match-format";
+format.textContent =
+  (match.format || "CRICKET").toUpperCase() + " MATCH";
 
-      const heading = document.createElement("h3");
-      heading.textContent = match.name || "Upcoming Cricket Match";
+const heading = document.createElement("h3");
+heading.textContent =
+  (match.team1 || "Team 1") + " VS " +
+  (match.team2 || "Team 2");
 
-      const date = document.createElement("p");
-      date.className = "muted";
-      date.textContent =
-        "Date: " + (match.date || "To be confirmed");
+const tournament = document.createElement("p");
+tournament.className = "muted";
+tournament.textContent =
+  (match.tournament || "Tournament") +
+  " • " + (match.match || "Upcoming Match");
 
-      const venue = document.createElement("p");
-      venue.className = "muted";
-      venue.textContent =
-        "Venue: " + (match.venue || "To be confirmed");
+const date = document.createElement("p");
+date.className = "muted";
+date.textContent =
+  "Date: " + match.date +
+  " | Time: " + (match.time || "TBC") +
+  " " + (match.timezone || "IST");
 
-      const matchStatus = document.createElement("p");
-      matchStatus.className = "muted";
-      matchStatus.textContent =
-        match.status || "Upcoming";
+const venue = document.createElement("p");
+venue.className = "muted";
+venue.textContent =
+  "Venue: " + (match.venue || "To be confirmed");
 
-      card.append(format, heading, date, venue, matchStatus);
+const matchStatus = document.createElement("p");
+matchStatus.className = "muted";
+matchStatus.textContent = "UPCOMING";
+
+card.append(
+  format,
+  heading,
+  tournament,
+  date,
+  venue,
+  matchStatus
+);
       list.appendChild(card);
     });
 
