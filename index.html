@@ -1601,7 +1601,7 @@ groupNames.forEach(groupName => {
 <section class="section" id="matches" data-tab-page="matches">
   <h2>Match <span>Centre</span></h2>
   <p class="muted">
-    Explore cricket tours, tournaments and player highlights.
+    Explore cricket tours, tournaments, player highlights and completed match scorecards.
   </p>
 
   <div class="cards">
@@ -1637,6 +1637,18 @@ groupNames.forEach(groupName => {
      <button class="button" id="highlights-button" type="button">
   EXPLORE HIGHLIGHTS
 </button>
+    </article>
+
+
+    <article class="card">
+      <div class="label">COMPLETED MATCHES</div>
+      <h3>Match Scorecards Archive</h3>
+      <p class="muted">
+        Browse completed matches and open full batting and bowling scorecards.
+      </p>
+      <button class="button" id="archive-button" type="button">
+        EXPLORE SCORECARD ARCHIVE
+      </button>
     </article>
 
   </div>
@@ -1682,6 +1694,47 @@ groupNames.forEach(groupName => {
 
   <div id="highlights-list"></div>
 </div>
+
+
+<div id="archive-section" hidden>
+  <h3>MATCH SCORECARDS ARCHIVE</h3>
+  <p class="muted">Search completed matches and explore their full scorecards.</p>
+
+  <div class="archive-filters">
+    <input
+      type="search"
+      id="archive-search"
+      placeholder="Search teams, tournament or venue..."
+      aria-label="Search match archive"
+    >
+    <label class="archive-date-filter">
+      <span>FROM</span>
+      <input type="date" id="archive-from" aria-label="From date">
+    </label>
+    <label class="archive-date-filter">
+      <span>TO</span>
+      <input type="date" id="archive-to" aria-label="To date">
+    </label>
+    <button class="button" id="archive-search-button" type="button">SEARCH</button>
+    <button class="archive-reset-button" id="archive-reset-button" type="button">RESET</button>
+  </div>
+
+  <p id="archive-status" class="muted" aria-live="polite">Loading completed matches...</p>
+  <div id="archive-list" class="cards archive-list"></div>
+
+  <div id="archive-pagination" class="archive-pagination">
+    <button class="archive-page-button" id="archive-prev" type="button" disabled>← PREVIOUS</button>
+    <span id="archive-page-label" class="muted">Page 1</span>
+    <button class="archive-page-button" id="archive-next" type="button" disabled>NEXT →</button>
+  </div>
+
+  <div id="archive-scorecard-view" hidden>
+    <button class="archive-back-button" id="archive-back-button" type="button">← BACK TO ARCHIVE</button>
+    <p id="archive-scorecard-status" class="muted" aria-live="polite">Loading scorecard...</p>
+    <div id="archive-scorecard-content"></div>
+  </div>
+</div>
+
 </section>
   
  <section class="section" id="about" style="background:transparent !important;">
@@ -2113,11 +2166,13 @@ const highlightsButton = document.getElementById("highlights-button");
 const toursSection = document.getElementById("tours-section");
 const tournamentsSection = document.getElementById("tournaments-section");
 const highlightsSection = document.getElementById("highlights-section");
+const archiveCategorySection = document.getElementById("archive-section");
 
 function showMatchCategory(section) {
   toursSection.hidden = true;
   tournamentsSection.hidden = true;
   highlightsSection.hidden = true;
+  archiveCategorySection.hidden = true;
 
   section.hidden = false;
 }
@@ -2434,6 +2489,374 @@ loadHighlights();
 
 
 </script>
+
+<script>
+(() => {
+  const archiveButton = document.getElementById("archive-button");
+  const archiveSection = document.getElementById("archive-section");
+  const archiveSearch = document.getElementById("archive-search");
+  const archiveFrom = document.getElementById("archive-from");
+  const archiveTo = document.getElementById("archive-to");
+  const archiveSearchButton = document.getElementById("archive-search-button");
+  const archiveResetButton = document.getElementById("archive-reset-button");
+  const archiveStatus = document.getElementById("archive-status");
+  const archiveList = document.getElementById("archive-list");
+  const archivePagination = document.getElementById("archive-pagination");
+  const archivePrev = document.getElementById("archive-prev");
+  const archiveNext = document.getElementById("archive-next");
+  const archivePageLabel = document.getElementById("archive-page-label");
+  const scorecardView = document.getElementById("archive-scorecard-view");
+  const scorecardStatus = document.getElementById("archive-scorecard-status");
+  const scorecardContent = document.getElementById("archive-scorecard-content");
+  const archiveBackButton = document.getElementById("archive-back-button");
+
+  const ARCHIVE_PAGE_SIZE = 50;
+  let archiveOffset = 0;
+  let archiveHasNextPage = false;
+  let archiveLoaded = false;
+
+  function makeArchiveElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined && text !== null) element.textContent = String(text);
+    return element;
+  }
+
+  function showArchiveList() {
+    scorecardView.hidden = true;
+    archiveStatus.hidden = false;
+    archiveList.hidden = false;
+    archivePagination.hidden = false;
+  }
+
+  function showArchiveScorecard() {
+    archiveStatus.hidden = true;
+    archiveList.hidden = true;
+    archivePagination.hidden = true;
+    scorecardView.hidden = false;
+  }
+
+  function formatArchiveDate(value) {
+    if (!value) return "Date unavailable";
+    const date = new Date(value + "T00:00:00");
+    if (Number.isNaN(date.getTime())) return value;
+    return date.toLocaleDateString("en-IN", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  function renderArchiveMatches(matches) {
+    archiveList.replaceChildren();
+
+    if (!matches.length) {
+      archiveList.appendChild(
+        makeArchiveElement("p", "muted", "No completed matches found for these filters.")
+      );
+      return;
+    }
+
+    matches.forEach(match => {
+      const card = makeArchiveElement("article", "card archive-match-card");
+      const label = makeArchiveElement(
+        "div",
+        "label",
+        `${(match.format || "CRICKET").toUpperCase()} • ${(match.source || "ARCHIVE").toUpperCase()}`
+      );
+      const heading = makeArchiveElement(
+        "h3",
+        "archive-match-heading",
+        `${match.team1 || "Team 1"} vs ${match.team2 || "Team 2"}`
+      );
+      const tournament = makeArchiveElement(
+        "p",
+        "muted",
+        [match.tournament, match.season].filter(Boolean).join(" • ") || "Tournament unavailable"
+      );
+      const date = makeArchiveElement("p", "muted", `Date: ${formatArchiveDate(match.match_date)}`);
+      const venue = makeArchiveElement("p", "muted", `Venue: ${match.venue || "Not available"}`);
+      const result = makeArchiveElement(
+        "p",
+        "archive-result",
+        match.result || (match.winner ? `${match.winner} won` : "Result unavailable")
+      );
+      const button = makeArchiveElement("button", "match-details-button", "VIEW FULL SCORECARD");
+      button.type = "button";
+      button.addEventListener("click", () => loadArchiveScorecard(match.id));
+
+      card.append(label, heading, tournament, date, venue, result, button);
+      archiveList.appendChild(card);
+    });
+  }
+
+  async function loadArchiveMatches() {
+    archiveStatus.hidden = false;
+    archiveStatus.textContent = "Loading completed matches...";
+    archiveList.replaceChildren();
+    archivePrev.disabled = true;
+    archiveNext.disabled = true;
+
+    const params = new URLSearchParams({
+      limit: String(ARCHIVE_PAGE_SIZE),
+      offset: String(archiveOffset)
+    });
+
+    const query = archiveSearch.value.trim();
+    if (query) params.set("q", query);
+    if (archiveFrom.value) params.set("from", archiveFrom.value);
+    if (archiveTo.value) params.set("to", archiveTo.value);
+
+    try {
+      const response = await fetch(CRICKET_WORKER_URL + "archive?" + params.toString(), {
+        cache: "no-store"
+      });
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true || !Array.isArray(result.matches)) {
+        throw new Error(result.error || "Could not load the match archive.");
+      }
+
+      renderArchiveMatches(result.matches);
+      archiveHasNextPage = result.matches.length === ARCHIVE_PAGE_SIZE;
+
+      const firstNumber = result.matches.length ? archiveOffset + 1 : 0;
+      const lastNumber = archiveOffset + result.matches.length;
+      archiveStatus.textContent = result.matches.length
+        ? `Showing matches ${firstNumber}–${lastNumber}.`
+        : "No completed matches found.";
+      archivePageLabel.textContent = `Page ${Math.floor(archiveOffset / ARCHIVE_PAGE_SIZE) + 1}`;
+      archivePrev.disabled = archiveOffset === 0;
+      archiveNext.disabled = !archiveHasNextPage;
+      archiveLoaded = true;
+    } catch (error) {
+      archiveStatus.textContent = "Unable to load the match archive: " + error.message;
+      console.error("MATCH ARCHIVE ERROR:", error);
+    }
+  }
+
+  function appendScorecardTable(container, headingText, columns, rows, emptyText) {
+    container.appendChild(makeArchiveElement("h5", "archive-table-heading", headingText));
+
+    if (!Array.isArray(rows) || rows.length === 0) {
+      container.appendChild(makeArchiveElement("p", "muted", emptyText));
+      return;
+    }
+
+    const wrapper = makeArchiveElement("div", "archive-table-wrap");
+    const table = makeArchiveElement("table", "archive-score-table");
+    const thead = document.createElement("thead");
+    const headerRow = document.createElement("tr");
+
+    columns.forEach(column => {
+      headerRow.appendChild(makeArchiveElement("th", "", column.label));
+    });
+
+    thead.appendChild(headerRow);
+    table.appendChild(thead);
+
+    const tbody = document.createElement("tbody");
+    rows.forEach(rowData => {
+      const row = document.createElement("tr");
+      columns.forEach(column => {
+        row.appendChild(makeArchiveElement(
+          "td",
+          "",
+          column.value(rowData) ?? "—"
+        ));
+      });
+      tbody.appendChild(row);
+    });
+
+    table.appendChild(tbody);
+    wrapper.appendChild(table);
+    container.appendChild(wrapper);
+  }
+
+  function ballsToOvers(value) {
+    const balls = Number(value || 0);
+    return `${Math.floor(balls / 6)}.${balls % 6}`;
+  }
+
+  function renderArchiveScorecard(data) {
+    scorecardContent.replaceChildren();
+
+    const match = data.match || {};
+    const heading = makeArchiveElement(
+      "h2",
+      "archive-scorecard-title",
+      `${match.team1 || "Team 1"} vs ${match.team2 || "Team 2"}`
+    );
+    const tournament = makeArchiveElement(
+      "p",
+      "muted",
+      [match.tournament, match.season, match.format].filter(Boolean).join(" • ")
+    );
+    const date = makeArchiveElement("p", "muted", `Date: ${formatArchiveDate(match.match_date)}`);
+    const venue = makeArchiveElement("p", "muted", `Venue: ${match.venue || "Not available"}`);
+    const toss = makeArchiveElement(
+      "p",
+      "muted",
+      match.toss_winner
+        ? `Toss: ${match.toss_winner} won the toss and chose to ${match.toss_decision || "—"}`
+        : "Toss information unavailable"
+    );
+    const result = makeArchiveElement(
+      "div",
+      "archive-result archive-result-large",
+      match.result || (match.winner ? `${match.winner} won` : "Result unavailable")
+    );
+    const player = makeArchiveElement(
+      "p",
+      "muted",
+      `Player of the Match: ${match.player_of_match || "Not available"}`
+    );
+
+    scorecardContent.append(heading, tournament, date, venue, toss, result, player);
+
+    const innings = Array.isArray(data.innings) ? data.innings : [];
+    if (!innings.length) {
+      scorecardContent.appendChild(
+        makeArchiveElement("p", "muted", "No innings scorecard is available for this match.")
+      );
+      return;
+    }
+
+    innings.forEach(inn => {
+      const inningsCard = makeArchiveElement("section", "archive-innings-card");
+      const inningsTitle = makeArchiveElement(
+        "h3",
+        "archive-innings-title",
+        `${inn.batting_team || "Batting team"} — ${inn.total_runs ?? 0}/${inn.wickets ?? 0} (${inn.total_overs || "overs unavailable"})`
+      );
+      const extras = makeArchiveElement(
+        "p",
+        "muted",
+        `Extras: ${inn.extras ?? 0}`
+      );
+      inningsCard.append(inningsTitle, extras);
+
+      appendScorecardTable(
+        inningsCard,
+        "BATTING",
+        [
+          { label: "Batter", value: row => row.batter },
+          { label: "R", value: row => row.runs },
+          { label: "B", value: row => row.balls },
+          { label: "4s", value: row => row.fours },
+          { label: "6s", value: row => row.sixes },
+          { label: "SR", value: row => row.strike_rate },
+          { label: "Dismissal", value: row => row.dismissal || "Not out" }
+        ],
+        inn.batting,
+        "Batting details unavailable."
+      );
+
+      appendScorecardTable(
+        inningsCard,
+        "BOWLING",
+        [
+          { label: "Bowler", value: row => row.bowler },
+          { label: "O", value: row => ballsToOvers(row.balls_bowled) },
+          { label: "M", value: row => row.maidens },
+          { label: "R", value: row => row.runs_conceded },
+          { label: "W", value: row => row.wickets },
+          { label: "WD", value: row => row.wides },
+          { label: "NB", value: row => row.no_balls },
+          { label: "Econ", value: row => row.economy }
+        ],
+        inn.bowling,
+        "Bowling details unavailable."
+      );
+
+      scorecardContent.appendChild(inningsCard);
+    });
+  }
+
+  async function loadArchiveScorecard(matchId) {
+    if (!matchId) return;
+    showArchiveScorecard();
+    scorecardStatus.textContent = "Loading full scorecard...";
+    scorecardContent.replaceChildren();
+
+    try {
+      const response = await fetch(
+        CRICKET_WORKER_URL + "archive/scorecard?id=" + encodeURIComponent(matchId),
+        { cache: "no-store" }
+      );
+      const result = await response.json();
+
+      if (!response.ok || result.success !== true || !result.match) {
+        throw new Error(result.error || "Scorecard unavailable.");
+      }
+
+      scorecardStatus.textContent = "FULL MATCH SCORECARD";
+      renderArchiveScorecard(result);
+    } catch (error) {
+      scorecardStatus.textContent = "Unable to load scorecard: " + error.message;
+      console.error("ARCHIVE SCORECARD ERROR:", error);
+    }
+  }
+
+  archiveButton.addEventListener("click", () => {
+    showMatchCategory(archiveSection);
+    if (!archiveLoaded) loadArchiveMatches();
+  });
+
+  archiveSearchButton.addEventListener("click", () => {
+    if (archiveFrom.value && archiveTo.value && archiveFrom.value > archiveTo.value) {
+      archiveStatus.hidden = false;
+      archiveStatus.textContent = "The FROM date must be earlier than or equal to the TO date.";
+      return;
+    }
+    archiveOffset = 0;
+    loadArchiveMatches();
+  });
+
+  archiveSearch.addEventListener("keydown", event => {
+    if (event.key === "Enter") archiveSearchButton.click();
+  });
+
+  archiveFrom.addEventListener("change", () => {
+    if (archiveFrom.value && archiveTo.value && archiveFrom.value > archiveTo.value) {
+      archiveStatus.hidden = false;
+      archiveStatus.textContent = "The FROM date must be earlier than or equal to the TO date.";
+    }
+  });
+
+  archiveTo.addEventListener("change", () => {
+    if (archiveFrom.value && archiveTo.value && archiveFrom.value > archiveTo.value) {
+      archiveStatus.hidden = false;
+      archiveStatus.textContent = "The FROM date must be earlier than or equal to the TO date.";
+    }
+  });
+
+  archiveResetButton.addEventListener("click", () => {
+    archiveSearch.value = "";
+    archiveFrom.value = "";
+    archiveTo.value = "";
+    archiveOffset = 0;
+    loadArchiveMatches();
+  });
+
+  archivePrev.addEventListener("click", () => {
+    if (archiveOffset >= ARCHIVE_PAGE_SIZE) {
+      archiveOffset -= ARCHIVE_PAGE_SIZE;
+      loadArchiveMatches();
+    }
+  });
+
+  archiveNext.addEventListener("click", () => {
+    if (archiveHasNextPage) {
+      archiveOffset += ARCHIVE_PAGE_SIZE;
+      loadArchiveMatches();
+    }
+  });
+
+  archiveBackButton.addEventListener("click", showArchiveList);
+})();
+</script>
+
   <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
@@ -2915,5 +3338,171 @@ footer {
   -webkit-backdrop-filter: blur(12px);
 }
 </style>
+
+<style>
+/* MATCH SCORECARDS ARCHIVE */
+.archive-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 2fr) repeat(2, minmax(130px, 1fr)) auto auto;
+  gap: 10px;
+  margin: 18px 0;
+  align-items: end;
+}
+.archive-filters input {
+  width: 100%;
+  min-width: 0;
+  min-height: 43px;
+  padding: 11px 12px;
+  color: #F7F3F0;
+  background: rgba(25, 13, 11, 0.82);
+  border: 1px solid rgba(255, 100, 31, 0.4);
+  border-radius: 8px;
+  font: inherit;
+}
+.archive-date-filter {
+  display: grid;
+  gap: 6px;
+  color: #FF7626;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+.archive-filters .button {
+  margin: 0;
+  min-height: 43px;
+  cursor: pointer;
+}
+.archive-reset-button,
+.archive-page-button,
+.archive-back-button {
+  min-height: 43px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 100, 31, 0.45);
+  border-radius: 8px;
+  background: rgba(35, 16, 12, 0.85);
+  color: #F7F3F0;
+  font-weight: bold;
+  cursor: pointer;
+}
+.archive-reset-button:hover,
+.archive-page-button:hover:not(:disabled),
+.archive-back-button:hover {
+  background: #7B1509;
+  border-color: #FF7626;
+}
+.archive-page-button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+.archive-list {
+  margin-top: 14px;
+}
+.archive-match-card {
+  background: linear-gradient(145deg, rgba(123,21,9,.88), rgba(53,11,6,.92)) !important;
+}
+.archive-match-heading {
+  line-height: 1.4;
+}
+.archive-result {
+  color: #FF9A5C;
+  font-weight: bold;
+  line-height: 1.5;
+}
+.archive-result-large {
+  padding: 13px;
+  margin: 14px 0;
+  border-left: 3px solid #FF7626;
+  background: rgba(255, 100, 31, 0.1);
+}
+.archive-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin: 22px 0;
+}
+.archive-scorecard-title {
+  margin-bottom: 8px;
+  line-height: 1.35;
+}
+.archive-innings-card {
+  margin: 20px 0;
+  padding: 16px;
+  border: 1px solid rgba(255, 100, 31, .35);
+  border-radius: 12px;
+  background: rgba(28, 14, 11, .78);
+}
+.archive-innings-title {
+  color: #FF7626;
+  margin: 0 0 8px;
+}
+.archive-table-heading {
+  margin: 20px 0 9px;
+  color: #FF9A5C;
+  letter-spacing: 1px;
+}
+.archive-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 8px 0 18px;
+  border: 1px solid rgba(255, 100, 31, .2);
+  border-radius: 8px;
+}
+.archive-score-table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+.archive-score-table th,
+.archive-score-table td {
+  padding: 10px 11px;
+  border-bottom: 1px solid rgba(255, 255, 255, .09);
+  vertical-align: top;
+}
+.archive-score-table th {
+  color: #FF9A5C;
+  background: rgba(255, 100, 31, .1);
+  white-space: nowrap;
+}
+.archive-score-table td {
+  color: #F7F3F0;
+}
+.archive-score-table tr:last-child td {
+  border-bottom: 0;
+}
+.archive-back-button {
+  margin: 0 0 16px;
+}
+@media (max-width: 760px) {
+  .archive-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .archive-filters > input[type="search"] {
+    grid-column: 1 / -1;
+  }
+  .archive-filters .button,
+  .archive-reset-button {
+    width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .archive-filters {
+    grid-template-columns: 1fr;
+  }
+  .archive-filters > input[type="search"] {
+    grid-column: auto;
+  }
+  .archive-pagination {
+    gap: 8px;
+  }
+  .archive-page-button {
+    padding: 9px 10px;
+    font-size: 11px;
+  }
+}
+</style>
+
 </body>
 </html>
