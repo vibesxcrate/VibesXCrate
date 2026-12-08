@@ -979,14 +979,14 @@ body::before {
     <span class="sidebar-title">Home</span>
   </a>
 
-  <a href="#live" aria-label="Live Matches">
+  <a href="#live" aria-label="Scores">
     <span class="sidebar-icon">
      <svg viewBox="0 0 24 24">
   <circle cx="12" cy="12" r="9" fill="none" stroke="#E8E1DD" stroke-width="1.7"></circle>
   <path d="M10 8.5l5 3.5-5 3.5z" fill="#E8E1DD"></path>
 </svg>
     </span>
-    <span class="sidebar-title">Live Matches</span>
+    <span class="sidebar-title">Scores</span>
   </a>
 
   <a href="#matches" aria-label="Match Centre">
@@ -1044,8 +1044,8 @@ body::before {
 
   
 <section id="live" data-tab-page="live" style="padding:40px 20px;text-align:center;background:transparent !important;color:#fff;">
-  <p style="color:#FF7626;letter-spacing:3px;">● MATCH CENTRE</p>
-  <h2 style="font-size:30px;">LIVE <span style="color:#FF7626;">MATCHES</span></h2>
+  <p style="color:#FF7626;letter-spacing:3px;">● VIBESXCRATE</p>
+  <h2 style="font-size:30px;">SCORES</h2>
   <p style="color:#a8adba;">Every ball. Every run. Every moment.</p>
 
   <div id="live-status" class="muted" style="margin:20px 0;">
@@ -1058,6 +1058,28 @@ body::before {
   <p style="color:#a8adba;font-size:12px;margin-top:20px;">
     Scores provided by CricketData.org. Updates depend on data availability.
   </p>
+
+  <div id="archive-section" class="section" style="max-width:1000px;margin:35px auto 0;padding:25px 0 0;">
+  <h3 style="font-size:23px;">COMPLETED MATCH <span style="color:#FF7626;">SCORECARDS</span></h3>
+  <p class="muted">Browse completed matches and open their full batting and bowling scorecards.</p>
+
+
+
+  <p id="archive-status" class="muted" aria-live="polite">Loading completed matches...</p>
+  <div id="archive-list" class="cards archive-list"></div>
+
+  <div id="archive-pagination" class="archive-pagination">
+    <button class="archive-page-button" id="archive-prev" type="button" disabled>← PREVIOUS</button>
+    <span id="archive-page-label" class="muted">Page 1</span>
+    <button class="archive-page-button" id="archive-next" type="button" disabled>NEXT →</button>
+  </div>
+
+  <div id="archive-scorecard-view" hidden>
+    <button class="archive-back-button" id="archive-back-button" type="button">← BACK TO ARCHIVE</button>
+    <p id="archive-scorecard-status" class="muted" aria-live="polite">Loading scorecard...</p>
+    <div id="archive-scorecard-content"></div>
+  </div>
+</div>
 </section>
 
   
@@ -1639,18 +1661,6 @@ groupNames.forEach(groupName => {
 </button>
     </article>
 
-
-    <article class="card">
-      <div class="label">COMPLETED MATCHES</div>
-      <h3>Match Scorecards Archive</h3>
-      <p class="muted">
-        Browse completed matches and open full batting and bowling scorecards.
-      </p>
-      <button class="button" id="archive-button" type="button">
-        EXPLORE SCORECARD ARCHIVE
-      </button>
-    </article>
-
   </div>
   
  <div id="tours-section" hidden>
@@ -1696,44 +1706,7 @@ groupNames.forEach(groupName => {
 </div>
 
 
-<div id="archive-section" hidden>
-  <h3>MATCH SCORECARDS ARCHIVE</h3>
-  <p class="muted">Search completed matches and explore their full scorecards.</p>
 
-  <div class="archive-filters">
-    <input
-      type="search"
-      id="archive-search"
-      placeholder="Search teams, tournament or venue..."
-      aria-label="Search match archive"
-    >
-    <label class="archive-date-filter">
-      <span>FROM</span>
-      <input type="date" id="archive-from" aria-label="From date">
-    </label>
-    <label class="archive-date-filter">
-      <span>TO</span>
-      <input type="date" id="archive-to" aria-label="To date">
-    </label>
-    <button class="button" id="archive-search-button" type="button">SEARCH</button>
-    <button class="archive-reset-button" id="archive-reset-button" type="button">RESET</button>
-  </div>
-
-  <p id="archive-status" class="muted" aria-live="polite">Loading completed matches...</p>
-  <div id="archive-list" class="cards archive-list"></div>
-
-  <div id="archive-pagination" class="archive-pagination">
-    <button class="archive-page-button" id="archive-prev" type="button" disabled>← PREVIOUS</button>
-    <span id="archive-page-label" class="muted">Page 1</span>
-    <button class="archive-page-button" id="archive-next" type="button" disabled>NEXT →</button>
-  </div>
-
-  <div id="archive-scorecard-view" hidden>
-    <button class="archive-back-button" id="archive-back-button" type="button">← BACK TO ARCHIVE</button>
-    <p id="archive-scorecard-status" class="muted" aria-live="polite">Loading scorecard...</p>
-    <div id="archive-scorecard-content"></div>
-  </div>
-</div>
 
 </section>
   
@@ -2166,13 +2139,11 @@ const highlightsButton = document.getElementById("highlights-button");
 const toursSection = document.getElementById("tours-section");
 const tournamentsSection = document.getElementById("tournaments-section");
 const highlightsSection = document.getElementById("highlights-section");
-const archiveCategorySection = document.getElementById("archive-section");
 
 function showMatchCategory(section) {
   toursSection.hidden = true;
   tournamentsSection.hidden = true;
   highlightsSection.hidden = true;
-  archiveCategorySection.hidden = true;
 
   section.hidden = false;
 }
@@ -2492,13 +2463,6 @@ loadHighlights();
 
 <script>
 (() => {
-  const archiveButton = document.getElementById("archive-button");
-  const archiveSection = document.getElementById("archive-section");
-  const archiveSearch = document.getElementById("archive-search");
-  const archiveFrom = document.getElementById("archive-from");
-  const archiveTo = document.getElementById("archive-to");
-  const archiveSearchButton = document.getElementById("archive-search-button");
-  const archiveResetButton = document.getElementById("archive-reset-button");
   const archiveStatus = document.getElementById("archive-status");
   const archiveList = document.getElementById("archive-list");
   const archivePagination = document.getElementById("archive-pagination");
@@ -2552,7 +2516,7 @@ loadHighlights();
 
     if (!matches.length) {
       archiveList.appendChild(
-        makeArchiveElement("p", "muted", "No completed matches found for these filters.")
+        makeArchiveElement("p", "muted", "No completed matches are available right now.")
       );
       return;
     }
@@ -2601,11 +2565,6 @@ loadHighlights();
       limit: String(ARCHIVE_PAGE_SIZE),
       offset: String(archiveOffset)
     });
-
-    const query = archiveSearch.value.trim();
-    if (query) params.set("q", query);
-    if (archiveFrom.value) params.set("from", archiveFrom.value);
-    if (archiveTo.value) params.set("to", archiveTo.value);
 
     try {
       const response = await fetch(CRICKET_WORKER_URL + "archive?" + params.toString(), {
@@ -2748,7 +2707,11 @@ loadHighlights();
           { label: "SR", value: row => row.strike_rate },
           { label: "Dismissal", value: row => row.dismissal || "Not out" }
         ],
-        inn.batting,
+        Array.isArray(inn.batting) ? inn.batting :
+          (Array.isArray(data.batting_scorecards) ? data.batting_scorecards :
+            Array.isArray(data.batting) ? data.batting : []).filter(row =>
+              Number(row.innings_number) === Number(inn.innings_number)
+            ),
         "Batting details unavailable."
       );
 
@@ -2765,7 +2728,11 @@ loadHighlights();
           { label: "NB", value: row => row.no_balls },
           { label: "Econ", value: row => row.economy }
         ],
-        inn.bowling,
+        Array.isArray(inn.bowling) ? inn.bowling :
+          (Array.isArray(data.bowling_scorecards) ? data.bowling_scorecards :
+            Array.isArray(data.bowling) ? data.bowling : []).filter(row =>
+              Number(row.innings_number) === Number(inn.innings_number)
+            ),
         "Bowling details unavailable."
       );
 
@@ -2784,10 +2751,16 @@ loadHighlights();
         CRICKET_WORKER_URL + "archive/scorecard?id=" + encodeURIComponent(matchId),
         { cache: "no-store" }
       );
-      const result = await response.json();
+      const responseText = await response.text();
+      let result;
+      try {
+        result = JSON.parse(responseText);
+      } catch {
+        throw new Error(`Server returned an invalid response (HTTP ${response.status}).`);
+      }
 
       if (!response.ok || result.success !== true || !result.match) {
-        throw new Error(result.error || "Scorecard unavailable.");
+        throw new Error(result.error || result.reason || `Scorecard unavailable (HTTP ${response.status}).`);
       }
 
       scorecardStatus.textContent = "FULL MATCH SCORECARD";
@@ -2798,46 +2771,7 @@ loadHighlights();
     }
   }
 
-  archiveButton.addEventListener("click", () => {
-    showMatchCategory(archiveSection);
-    if (!archiveLoaded) loadArchiveMatches();
-  });
-
-  archiveSearchButton.addEventListener("click", () => {
-    if (archiveFrom.value && archiveTo.value && archiveFrom.value > archiveTo.value) {
-      archiveStatus.hidden = false;
-      archiveStatus.textContent = "The FROM date must be earlier than or equal to the TO date.";
-      return;
-    }
-    archiveOffset = 0;
-    loadArchiveMatches();
-  });
-
-  archiveSearch.addEventListener("keydown", event => {
-    if (event.key === "Enter") archiveSearchButton.click();
-  });
-
-  archiveFrom.addEventListener("change", () => {
-    if (archiveFrom.value && archiveTo.value && archiveFrom.value > archiveTo.value) {
-      archiveStatus.hidden = false;
-      archiveStatus.textContent = "The FROM date must be earlier than or equal to the TO date.";
-    }
-  });
-
-  archiveTo.addEventListener("change", () => {
-    if (archiveFrom.value && archiveTo.value && archiveFrom.value > archiveTo.value) {
-      archiveStatus.hidden = false;
-      archiveStatus.textContent = "The FROM date must be earlier than or equal to the TO date.";
-    }
-  });
-
-  archiveResetButton.addEventListener("click", () => {
-    archiveSearch.value = "";
-    archiveFrom.value = "";
-    archiveTo.value = "";
-    archiveOffset = 0;
-    loadArchiveMatches();
-  });
+  loadArchiveMatches();
 
   archivePrev.addEventListener("click", () => {
     if (archiveOffset >= ARCHIVE_PAGE_SIZE) {
