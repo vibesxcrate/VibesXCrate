@@ -1,0 +1,322 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Full Scorecard | VibesXCrate</title>
+  <meta name="theme-color" content="#0B0909">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 16px 50px;
+      background: #0B0909;
+      color: #F7F3F0;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+    }
+
+    .back {
+      display: inline-block;
+      color: #FF7626;
+      text-decoration: none;
+      font-weight: bold;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      color: #FF7626;
+      font-size: 20px;
+      margin-top: 30px;
+    }
+
+    .muted {
+      color: #B9AAA4;
+      line-height: 1.6;
+    }
+
+    .result {
+      background: #350B06;
+      border: 1px solid #7B1509;
+      border-radius: 10px;
+      padding: 16px;
+      margin: 20px 0;
+      color: #FFB13B;
+      font-weight: bold;
+    }
+
+    .innings {
+      background: #171110;
+      border: 1px solid #7B1509;
+      border-radius: 12px;
+      padding: 16px;
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 12px 0 22px;
+    }
+
+    table {
+      width: 100%;
+      min-width: 650px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 12px 10px;
+      border-bottom: 1px solid #39201B;
+      text-align: left;
+      white-space: nowrap;
+    }
+
+    th {
+      color: #FF7626;
+      background: #24130F;
+    }
+
+    td {
+      color: #F7F3F0;
+    }
+
+    .status {
+      padding: 20px 0;
+      color: #B9AAA4;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 24px;
+      }
+
+      .innings {
+        padding: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <a class="back" href="index.html">← BACK TO VIBESXCRATE</a>
+
+  <div id="status" class="status">Loading full scorecard...</div>
+  <div id="scorecard"></div>
+</main>
+
+<script>
+const WORKER_URL =
+  "https://vibesxcrate-live-api.granthsharma-1235.workers.dev";
+
+const statusBox = document.getElementById("status");
+const scorecardBox = document.getElementById("scorecard");
+
+function element(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function addTable(parent, title, columns, rows) {
+  parent.appendChild(element("h2", title));
+
+  if (!rows.length) {
+    parent.appendChild(element("p", "No records available.", "muted"));
+    return;
+  }
+
+  const wrapper = element("div", undefined, "table-wrap");
+  const table = document.createElement("table");
+  const thead = document.createElement("thead");
+  const headerRow = document.createElement("tr");
+
+  columns.forEach(column => {
+    headerRow.appendChild(element("th", column.label));
+  });
+
+  thead.appendChild(headerRow);
+  table.appendChild(thead);
+
+  const tbody = document.createElement("tbody");
+
+  rows.forEach(row => {
+    const tr = document.createElement("tr");
+
+    columns.forEach(column => {
+      tr.appendChild(element(
+        "td",
+        String(column.value(row) ?? "—")
+      ));
+    });
+
+    tbody.appendChild(tr);
+  });
+
+  table.appendChild(tbody);
+  wrapper.appendChild(table);
+  parent.appendChild(wrapper);
+}
+
+function ballsToOvers(value) {
+  const balls = Number(value || 0);
+  return `${Math.floor(balls / 6)}.${balls % 6}`;
+}
+
+function renderScorecard(data) {
+  const match = data.match || {};
+
+  scorecardBox.appendChild(element(
+    "h1",
+    `${match.team1 || "Team 1"} vs ${match.team2 || "Team 2"}`
+  ));
+
+  scorecardBox.appendChild(element(
+    "p",
+    [match.tournament, match.season, match.format]
+      .filter(Boolean).join(" • "),
+    "muted"
+  ));
+
+  scorecardBox.appendChild(element(
+    "p",
+    `Date: ${match.match_date || "Unavailable"} | Venue: ${match.venue || "Unavailable"}`,
+    "muted"
+  ));
+
+  scorecardBox.appendChild(element(
+    "p",
+    match.toss_winner
+      ? `Toss: ${match.toss_winner} won and chose to ${match.toss_decision || "—"}`
+      : "Toss information unavailable",
+    "muted"
+  ));
+
+  scorecardBox.appendChild(element(
+    "div",
+    match.result || (match.winner ? `${match.winner} won` : "Result unavailable"),
+    "result"
+  ));
+
+  scorecardBox.appendChild(element(
+    "p",
+    `Player of the Match: ${match.player_of_match || "Not available"}`,
+    "muted"
+  ));
+
+  const innings = Array.isArray(data.innings) ? data.innings : [];
+
+  innings.forEach(inn => {
+    const card = element("section", undefined, "innings");
+
+    card.appendChild(element(
+      "h2",
+      `${inn.batting_team || "Batting team"} — ${inn.total_runs ?? 0}/${inn.wickets ?? 0} (${inn.total_overs || "Overs unavailable"})`
+    ));
+
+    card.appendChild(element(
+      "p",
+      `Extras: ${inn.extras ?? 0}`,
+      "muted"
+    ));
+
+    const batting = Array.isArray(inn.batting)
+      ? inn.batting
+      : (data.batting_scorecards || []).filter(row =>
+          Number(row.innings_number) === Number(inn.innings_number)
+        );
+
+    addTable(card, "BATTING", [
+      { label: "Batter", value: row => row.batter },
+      { label: "R", value: row => row.runs },
+      { label: "B", value: row => row.balls },
+      { label: "4s", value: row => row.fours },
+      { label: "6s", value: row => row.sixes },
+      { label: "SR", value: row => row.strike_rate },
+      { label: "Dismissal", value: row => row.dismissal || "Not out" }
+    ], batting);
+
+    const bowling = Array.isArray(inn.bowling)
+      ? inn.bowling
+      : (data.bowling_scorecards || []).filter(row =>
+          Number(row.innings_number) === Number(inn.innings_number)
+        );
+
+    addTable(card, "BOWLING", [
+      { label: "Bowler", value: row => row.bowler },
+      { label: "O", value: row => ballsToOvers(row.balls_bowled) },
+      { label: "M", value: row => row.maidens },
+      { label: "R", value: row => row.runs_conceded },
+      { label: "W", value: row => row.wickets },
+      { label: "WD", value: row => row.wides },
+      { label: "NB", value: row => row.no_balls },
+      { label: "Econ", value: row => row.economy }
+    ], bowling);
+
+    scorecardBox.appendChild(card);
+  });
+
+  if (!innings.length) {
+    scorecardBox.appendChild(element(
+      "p",
+      "No innings data is available for this match.",
+      "muted"
+    ));
+  }
+}
+
+async function loadScorecard() {
+  const params = new URLSearchParams(window.location.search);
+  const matchId = params.get("id");
+
+  if (!matchId) {
+    statusBox.textContent = "Match ID is missing.";
+    return;
+  }
+
+  try {
+    const response = await fetch(
+      WORKER_URL + "/archive/scorecard?id=" +
+      encodeURIComponent(matchId),
+      { cache: "no-store" }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || data.success !== true || !data.match) {
+      throw new Error(data.error || "Scorecard could not be loaded.");
+    }
+
+    statusBox.textContent = "";
+    renderScorecard(data);
+
+    document.title =
+      `${data.match.team1} vs ${data.match.team2} | VibesXCrate`;
+
+  } catch (error) {
+    statusBox.textContent = "Unable to load scorecard: " + error.message;
+  }
+}
+
+loadScorecard();
+</script>
+</body>
+</html>
