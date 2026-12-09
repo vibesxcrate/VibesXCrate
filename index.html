@@ -2809,14 +2809,13 @@ if ("serviceWorker" in navigator) {
 
 </style>
 
+
 <script>
 document.addEventListener("DOMContentLoaded", function () {
   const pages = document.querySelectorAll("[data-tab-page]");
   const navLinks = document.querySelectorAll(".sidebar-nav a");
 
-  function showTab(tab) {
-    if (tab === "news") tab = "cricket-news";
-
+  function showTab(tab, shouldScroll = true) {
     const selectedPage = document.getElementById(tab);
 
     if (!selectedPage || !selectedPage.hasAttribute("data-tab-page")) {
@@ -2833,6 +2832,13 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     history.replaceState(null, "", "#" + tab);
+
+    if (shouldScroll) {
+      window.scrollTo({
+        top: selectedPage.getBoundingClientRect().top + window.scrollY,
+        behavior: "instant"
+      });
+    }
   }
 
   document.addEventListener("click", function (event) {
@@ -2840,10 +2846,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!link) return;
 
-    let tab = link.getAttribute("href").substring(1);
-
-    if (tab === "news") tab = "cricket-news";
-
+    const tab = link.getAttribute("href").substring(1);
     const target = document.getElementById(tab);
 
     if (target && target.hasAttribute("data-tab-page")) {
@@ -2852,9 +2855,17 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 
-  showTab("home");
+  // Open the tab requested in the URL.
+  // If there is no valid tab hash, open Home.
+  const requestedTab = window.location.hash.substring(1);
+  const validTab = Array.from(pages).some(function (page) {
+    return page.id === requestedTab;
+  });
+
+  showTab(validTab ? requestedTab : "home");
 });
 </script>
+
   <style>
 /* VIBESXCRATE — FIRE & AGGRESSION THEME */
 
