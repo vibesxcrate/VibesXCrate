@@ -2547,7 +2547,10 @@ loadHighlights();
       );
       const button = makeArchiveElement("button", "match-details-button", "VIEW FULL SCORECARD");
       button.type = "button";
-      button.addEventListener("click", () => loadArchiveScorecard(match.id));
+      button.addEventListener("click", () => {
+  window.location.href =
+    "scorecard.html?id=" + encodeURIComponent(match.id);
+});
 
       card.append(label, heading, tournament, date, venue, result, button);
       archiveList.appendChild(card);
