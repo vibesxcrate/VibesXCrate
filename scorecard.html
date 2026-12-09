@@ -337,6 +337,131 @@
       }
     }
   </style>
+  
+/* MATCH INDEX.HTML SIDEBAR REFINEMENTS */
+
+.sidebar-nav a {
+  position: relative;
+  border-radius: 12px;
+  margin: 5px 9px;
+  transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sidebar-nav a:hover {
+  background: rgba(255, 255, 255, 0.09) !important;
+  transform: translateX(3px);
+}
+
+.sidebar-title {
+  color: rgba(255, 255, 255, 0.88) !important;
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.12);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.sidebar-nav a.active {
+  background: linear-gradient(
+    100deg,
+    rgba(255, 100, 31, 0.20),
+    rgba(255, 255, 255, 0.035)
+  ) !important;
+  box-shadow: inset 0 0 18px rgba(255, 100, 31, 0.07);
+  border-left: 3px solid #FF7626;
+}
+
+.sidebar-nav a .sidebar-title {
+  opacity: 0;
+  transform: translateX(-8px);
+  white-space: nowrap;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.sidebar-nav:hover a .sidebar-title {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.sidebar-nav a:hover .sidebar-title {
+  color: #FFFFFF !important;
+}
+
+.sidebar-nav {
+  transition: width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    box-shadow 0.3s ease !important;
+}
+
+.sidebar-nav:hover {
+  background: rgba(18, 13, 12, 0.88) !important;
+  box-shadow: 12px 0 40px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar-icon {
+  width: 24px !important;
+  height: 24px !important;
+  min-width: 24px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sidebar-icon svg {
+  width: 22px !important;
+  height: 22px !important;
+  display: block;
+  overflow: visible;
+  filter: none !important;
+}
+
+.sidebar-nav a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 16px;
+}
+
+.sidebar-nav a .sidebar-icon svg path[fill="#FF7626"],
+.sidebar-nav a .sidebar-icon svg rect[fill="#FF7626"],
+.sidebar-nav a .sidebar-icon svg circle[fill="#FF7626"] {
+  fill: #E8E1DD;
+  transition: fill 0.25s ease;
+}
+
+.sidebar-nav a:hover .sidebar-icon svg path[fill="#FF7626"],
+.sidebar-nav a:hover .sidebar-icon svg rect[fill="#FF7626"],
+.sidebar-nav a:hover .sidebar-icon svg circle[fill="#FF7626"] {
+  fill: #FFFFFF;
+}
+
+.sidebar-nav a.active .sidebar-icon svg path[fill="#FF7626"],
+.sidebar-nav a.active .sidebar-icon svg rect[fill="#FF7626"],
+.sidebar-nav a.active .sidebar-icon svg circle[fill="#FF7626"] {
+  fill: #FF7626;
+}
+
+.sidebar-icon svg path[fill="none"],
+.sidebar-icon svg circle[fill="none"],
+.sidebar-icon svg rect[fill="none"] {
+  stroke: #E8E1DD;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.25s ease;
+}
+
+.sidebar-nav a:hover .sidebar-icon svg path[fill="none"],
+.sidebar-nav a:hover .sidebar-icon svg circle[fill="none"],
+.sidebar-nav a:hover .sidebar-icon svg rect[fill="none"] {
+  stroke: #FFFFFF;
+}
+
+.sidebar-nav a.active .sidebar-icon svg path[fill="none"],
+.sidebar-nav a.active .sidebar-icon svg circle[fill="none"],
+.sidebar-nav a.active .sidebar-icon svg rect[fill="none"] {
+  stroke: #FF7626;
+}
+
 </head>
 
 <body>
