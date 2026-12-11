@@ -3474,6 +3474,80 @@ footer {
     font-size: 11px;
   }
 }
+  
+/* PREMIUM ARCHIVE SEARCH BAR */
+
+.archive-search {
+  width: 100%;
+  max-width: 720px;
+  margin: 28px auto 32px;
+  position: relative;
+}
+
+.archive-search::before {
+  content: "⌕";
+  position: absolute;
+  left: 21px;
+  top: 50%;
+  transform: translateY(-54%);
+  color: #FF7626;
+  font-size: 29px;
+  font-weight: 600;
+  pointer-events: none;
+}
+
+#archive-search-input {
+  width: 100%;
+  height: 62px;
+  box-sizing: border-box;
+  padding: 0 24px 0 60px;
+
+  background: rgba(23, 17, 16, 0.88);
+  color: #F7F3F0;
+
+  border: 1px solid rgba(255, 118, 38, 0.25);
+  border-radius: 17px;
+
+  font-size: 16px;
+  font-family: inherit;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+
+  outline: none;
+  transition: all 0.3s ease;
+
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.22);
+}
+
+#archive-search-input::placeholder {
+  color: #A99A94;
+  opacity: 1;
+}
+
+#archive-search-input:hover {
+  border-color: rgba(255, 118, 38, 0.55);
+  background: rgba(29, 19, 16, 0.95);
+}
+
+#archive-search-input:focus {
+  border-color: #FF7626;
+  background: rgba(29, 19, 16, 0.98);
+  box-shadow: 0 0 0 4px rgba(255, 118, 38, 0.12),
+              0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+@media (max-width: 600px) {
+  .archive-search {
+    margin: 22px auto;
+  }
+
+  #archive-search-input {
+    height: 55px;
+    font-size: 14px;
+    border-radius: 14px;
+  }
+}
+
 </style>
 
 </body>
