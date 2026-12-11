@@ -1077,13 +1077,7 @@ body::before {
 
   <p id="archive-status" class="muted" aria-live="polite">Loading completed matches...</p>
   <div id="archive-list" class="cards archive-list"></div>
-
-  <div id="archive-pagination" class="archive-pagination">
-    <button class="archive-page-button" id="archive-prev" type="button" disabled>← PREVIOUS</button>
-    <span id="archive-page-label" class="muted">Page 1</span>
-    <button class="archive-page-button" id="archive-next" type="button" disabled>NEXT →</button>
-  </div>
-
+ 
   <div id="archive-scorecard-view" hidden>
     <button class="archive-back-button" id="archive-back-button" type="button">← BACK TO ARCHIVE</button>
     <p id="archive-scorecard-status" class="muted" aria-live="polite">Loading scorecard...</p>
@@ -2478,16 +2472,12 @@ loadHighlights();
 let archiveSearchQuery = "";
 let archiveSearchTimer = null;
   const archiveList = document.getElementById("archive-list");
-  const archivePagination = document.getElementById("archive-pagination");
-  const archivePrev = document.getElementById("archive-prev");
-  const archiveNext = document.getElementById("archive-next");
-  const archivePageLabel = document.getElementById("archive-page-label");
   const scorecardView = document.getElementById("archive-scorecard-view");
   const scorecardStatus = document.getElementById("archive-scorecard-status");
   const scorecardContent = document.getElementById("archive-scorecard-content");
   const archiveBackButton = document.getElementById("archive-back-button");
 
-  const ARCHIVE_PAGE_SIZE = 50;
+  const ARCHIVE_PAGE_SIZE = 15;
   let archiveOffset = 0;
   let archiveHasNextPage = false;
   let archiveLoaded = false;
@@ -2503,13 +2493,11 @@ let archiveSearchTimer = null;
     scorecardView.hidden = true;
     archiveStatus.hidden = false;
     archiveList.hidden = false;
-    archivePagination.hidden = false;
   }
 
   function showArchiveScorecard() {
     archiveStatus.hidden = true;
     archiveList.hidden = true;
-    archivePagination.hidden = true;
     scorecardView.hidden = false;
   }
 
@@ -2575,9 +2563,7 @@ card.append(label, heading, tournament, date, venue, result, button);
     archiveStatus.hidden = false;
     archiveStatus.textContent = "Loading completed matches...";
     archiveList.replaceChildren();
-    archivePrev.disabled = true;
-    archiveNext.disabled = true;
-
+   
     const params = new URLSearchParams({
       limit: String(ARCHIVE_PAGE_SIZE),
       offset: String(archiveOffset)
@@ -2596,18 +2582,9 @@ if (archiveSearchQuery) {
       }
 
       renderArchiveMatches(result.matches);
-      archiveHasNextPage =
-  archiveOffset + result.matches.length < Number(result.totalMatches || 0);
-
-      const firstNumber = result.matches.length ? archiveOffset + 1 : 0;
-      const lastNumber = archiveOffset + result.matches.length;
       archiveStatus.textContent = result.matches.length
-       ? `Showing matches ${firstNumber}–${lastNumber} of ${result.totalMatches} matching matches.`
-        : "No completed matches found.";
-      archivePageLabel.textContent = `Page ${Math.floor(archiveOffset / ARCHIVE_PAGE_SIZE) + 1}`;
-      archivePrev.disabled = archiveOffset === 0;
-      archiveNext.disabled = !archiveHasNextPage;
-      archiveLoaded = true;
+  ? `Showing latest ${result.matches.length} of ${result.totalMatches} matching matches.`
+  : "No completed matches found.";
     } catch (error) {
       archiveStatus.textContent = "Unable to load the match archive: " + error.message;
       console.error("MATCH ARCHIVE ERROR:", error);
