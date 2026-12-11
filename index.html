@@ -2560,7 +2560,13 @@ let archiveSearchTimer = null;
     "scorecard.html?id=" + encodeURIComponent(match.id);
 });
 
-           card.append(heading, tournament, date, venue, result, button);
+          const label = makeArchiveElement(
+  "div",
+  "label",
+  (match.format || "CRICKET").toUpperCase()
+);
+
+card.append(label, heading, tournament, date, venue, result, button);
       archiveList.appendChild(card);
     });
   }
