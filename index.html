@@ -2537,10 +2537,10 @@ let archiveSearchTimer = null;
     matches.forEach(match => {
       const card = makeArchiveElement("article", "card archive-match-card");
       const label = makeArchiveElement(
-        "div",
-        "label",
-        `${(match.format || "CRICKET").toUpperCase()} • ${(match.source || "ARCHIVE").toUpperCase()}`
-      );
+  "div",
+  "label",
+  (match.format || "CRICKET").toUpperCase()
+);
       const heading = makeArchiveElement(
         "h3",
         "archive-match-heading",
