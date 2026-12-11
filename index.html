@@ -1063,6 +1063,16 @@ body::before {
   <h3 style="font-size:23px;">COMPLETED MATCH <span style="color:#FF7626;">SCORECARDS</span></h3>
   <p class="muted">Browse completed matches and open their full batting and bowling scorecards.</p>
 
+<div class="archive-search">
+  <input
+    type="search"
+    id="archive-search-input"
+    placeholder="Search teams, tournaments, players, venues..."
+    aria-label="Search completed matches"
+    autocomplete="off"
+  >
+</div>
+
 
 
   <p id="archive-status" class="muted" aria-live="polite">Loading completed matches...</p>
@@ -2464,6 +2474,9 @@ loadHighlights();
 <script>
 (() => {
   const archiveStatus = document.getElementById("archive-status");
+  const archiveSearchInput = document.getElementById("archive-search-input");
+let archiveSearchQuery = "";
+let archiveSearchTimer = null;
   const archiveList = document.getElementById("archive-list");
   const archivePagination = document.getElementById("archive-pagination");
   const archivePrev = document.getElementById("archive-prev");
@@ -2568,7 +2581,9 @@ loadHighlights();
       limit: String(ARCHIVE_PAGE_SIZE),
       offset: String(archiveOffset)
     });
-
+if (archiveSearchQuery) {
+  params.set("q", archiveSearchQuery);
+}
     try {
       const response = await fetch(CRICKET_WORKER_URL + "archive?" + params.toString(), {
         cache: "no-store"
@@ -2580,12 +2595,13 @@ loadHighlights();
       }
 
       renderArchiveMatches(result.matches);
-      archiveHasNextPage = result.matches.length === ARCHIVE_PAGE_SIZE;
+      archiveHasNextPage =
+  archiveOffset + result.matches.length < Number(result.totalMatches || 0);
 
       const firstNumber = result.matches.length ? archiveOffset + 1 : 0;
       const lastNumber = archiveOffset + result.matches.length;
       archiveStatus.textContent = result.matches.length
-        ? `Showing matches ${firstNumber}–${lastNumber}.`
+       ? `Showing matches ${firstNumber}–${lastNumber} of ${result.totalMatches} matching matches.`
         : "No completed matches found.";
       archivePageLabel.textContent = `Page ${Math.floor(archiveOffset / ARCHIVE_PAGE_SIZE) + 1}`;
       archivePrev.disabled = archiveOffset === 0;
@@ -2775,7 +2791,15 @@ loadHighlights();
   }
 
   loadArchiveMatches();
+archiveSearchInput.addEventListener("input", () => {
+  clearTimeout(archiveSearchTimer);
 
+  archiveSearchTimer = setTimeout(() => {
+    archiveSearchQuery = archiveSearchInput.value.trim();
+    archiveOffset = 0;
+    loadArchiveMatches();
+  }, 350);
+});
   archivePrev.addEventListener("click", () => {
     if (archiveOffset >= ARCHIVE_PAGE_SIZE) {
       archiveOffset -= ARCHIVE_PAGE_SIZE;
