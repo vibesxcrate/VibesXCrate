@@ -2536,11 +2536,6 @@ let archiveSearchTimer = null;
 
     matches.forEach(match => {
       const card = makeArchiveElement("article", "card archive-match-card");
-      const label = makeArchiveElement(
-  "div",
-  "label",
-  (match.format || "CRICKET").toUpperCase()
-);
       const heading = makeArchiveElement(
         "h3",
         "archive-match-heading",
@@ -2565,7 +2560,7 @@ let archiveSearchTimer = null;
     "scorecard.html?id=" + encodeURIComponent(match.id);
 });
 
-      card.append(label, heading, tournament, date, venue, result, button);
+           card.append(heading, tournament, date, venue, result, button);
       archiveList.appendChild(card);
     });
   }
