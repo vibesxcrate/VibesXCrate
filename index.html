@@ -2778,20 +2778,7 @@ archiveSearchInput.addEventListener("input", () => {
     loadArchiveMatches();
   }, 350);
 });
-  archivePrev.addEventListener("click", () => {
-    if (archiveOffset >= ARCHIVE_PAGE_SIZE) {
-      archiveOffset -= ARCHIVE_PAGE_SIZE;
-      loadArchiveMatches();
-    }
-  });
-
-  archiveNext.addEventListener("click", () => {
-    if (archiveHasNextPage) {
-      archiveOffset += ARCHIVE_PAGE_SIZE;
-      loadArchiveMatches();
-    }
-  });
-
+  
   archiveBackButton.addEventListener("click", showArchiveList);
 })();
 </script>
