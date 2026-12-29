@@ -1,8 +1,9 @@
-const CACHE_NAME = "vibesxcrate-v1";
+
+const CACHE_NAME = "vibesxcrate-v2";
 
 const STATIC_FILES = [
-  "/VibesXCrate/",
-  "/VibesXCrate/manifest.json"
+  "/",
+  "/manifest.json"
 ];
 
 self.addEventListener("install", event => {
@@ -39,7 +40,7 @@ self.addEventListener("fetch", event => {
 
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).catch(() => caches.match("/VibesXCrate/"))
+      fetch(request).catch(() => caches.match("/"))
     );
   }
 });
